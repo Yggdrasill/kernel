@@ -1,0 +1,39 @@
+name: ubuntu2404-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: master
+    paths-ignore:
+      - '.clang-format'
+      - 'COPYING'
+      - '**/README*'
+      - '.github/workflows/clang-format.yml'
+  pull_request:
+    paths-ignore:
+      - '.clang-format'
+      - 'COPYING'
+      - '**/README*'
+      - '.github/workflows/clang-format.yml'
+
+jobs:
+  ubuntu2404-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout
+        uses: actions/checkout@v5
+
+      - name: setup
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential nasm xxd
+
+      - name: version
+        run: |
+          gcc --version
+          ld --version
+          make --version
+          nasm -v
+
+      - name: execute
+        run: make image

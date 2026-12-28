@@ -4,17 +4,17 @@ on:
   workflow_dispatch:
   push:
     branches: master
-    paths-ignore:
-      - 'COPYING'
-      - 'README'
+    paths:
+      - '**.c'
+      - '**.h'
       - '.clang-format'
-      - 'Makefile'
+      - '.github/workflows/clang-format.yml'
   pull_request:
-    paths-ignore:
-      - 'COPYING'
-      - 'README'
+    paths:
+      - '**.c'
+      - '**.h'
       - '.clang-format'
-      - 'Makefile'
+      - '.github/workflows/clang-format.yml'
 
 jobs:
   clang-format:
@@ -24,7 +24,9 @@ jobs:
         uses: actions/checkout@v5
 
       - name: setup
-        run: sudo apt-get install -y clang-format-22
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format-22
 
       - name: execute
         run: |
