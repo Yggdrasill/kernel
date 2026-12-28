@@ -30,7 +30,11 @@
 #define STAGE2_NOLOAD (NOLOAD)
 OUTPUT_FORMAT(binary);
 #elif  LD_BOOT_STAGE2
+#if defined(BOOTLOADER_DEBUG)
+#include <build/debug/generated/s2_generated.h>
+#else
 #include <build/generated/s2_generated.h>
+#endif
 #define STAGE1_PHDR   NONE
 #define STAGE2_PHDR   P_STAGE2
 #define STAGE1_NOLOAD (NOLOAD)

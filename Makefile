@@ -1,6 +1,11 @@
 OBJDIR:=build
 BINDIR:=bin
 
+ifneq (,$(filter $(MAKECMDGOALS), debug dimage))
+	OBJDIR:=$(OBJDIR)/debug
+	BINDIR:=$(BINDIR)/debug
+endif
+
 SRCDIR_STAGE1=boot/stage1
 SRCDIR_STAGE2=boot/stage2
 SRCDIR_BOOT_COMMON=boot/common
@@ -46,10 +51,8 @@ LD_ALL=-m elf_i386 -z noexecstack --nmagic
 LD_BOOT=-L boot/common/
 CFLAGS=-Wall -Wextra -pedantic
 
-build: $(BINDIR)/boot.bin $(BINDIR)/stage2.elf
-
 all: CFLAGS+=-Os
-all: build
+all: $(BINDIR)/boot.bin $(BINDIR)/stage2.elf
 
 sinclude $(DEPENDS)
 include $(SRCDIR_STAGE1)/Rules.mk
@@ -64,11 +67,12 @@ clean:
 	rm -rf bin
 	rm -rf build
 
-debug: CFLAGS+=-g -O0
-debug: build
-	objcopy --only-keep-debug bin/stage2.elf bin/stage2.debug
-	strip --strip-debug --strip-unneeded bin/stage2.elf
-	objcopy --add-gnu-debuglink=bin/stage2.debug bin/stage2.elf
+debug: BOOTLOADER_DEBUG:=-DBOOTLOADER_DEBUG
+debug: CFLAGS+=-g -O0 $(BOOTLOADER_DEBUG)
+debug: $(BINDIR)/boot.bin $(BINDIR)/stage2.elf
+	objcopy --only-keep-debug bin/debug/stage2.elf bin/debug/stage2.debug
+	strip --strip-debug --strip-unneeded bin/debug/stage2.elf
+	objcopy --add-gnu-debuglink=bin/debug/stage2.debug bin/debug/stage2.elf
 
 image: all
 image:
@@ -79,5 +83,5 @@ image:
 dimage: debug
 dimage:
 	dd if=/dev/zero of=image.img bs=512 count=2880
-	dd if=bin/boot.bin of=image.img conv=notrunc bs=512 count=4
-	dd if=bin/stage2.elf of=image.img conv=notrunc bs=512 seek=4
+	dd if=bin/debug/boot.bin of=image.img conv=notrunc bs=512 count=4
+	dd if=bin/debug/stage2.elf of=image.img conv=notrunc bs=512 seek=4

@@ -35,7 +35,8 @@ $(OBJDIR_GEN)/s2_generated.h: $(OBJDIR_GEN)/s2_symbol_gen
 
 $(OBJDIR_STAGE2)/linker.lds: $(SRCDIR_BOOT_COMMON)/linker.lds.S \
 							 $(OBJDIR_GEN)/s2_generated.h | $(OBJDIR_STAGE2)
-	$(CC) -MMD -MP -MF $@.d -MT $@ $(INCLUDE_PATH) -DLD_BOOT_STAGE2 -E -P -x c -o $@ $<
+	$(CC) -MMD -MP -MF $@.d -MT $@ $(INCLUDE_PATH) $(BOOTLOADER_DEBUG) \
+		-DLD_BOOT_STAGE2 -E -P -x c -o $@ $<
 
 $(OBJDIR_STAGE2)/mmap_asm.o: $(SRCDIR_STAGE2)/mmap.s $(OBJDIR_GEN)/s2_generated.s \
 						     | $(OBJDIR_STAGE2)
