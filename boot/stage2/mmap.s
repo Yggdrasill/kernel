@@ -42,10 +42,10 @@ __bios_mmap:
     mov   es, ax
     and   edi, 0x0F
     mov   eax, [edx + ABI_MMAP_INFO_NR]
-    mul   eax, ABI_MMAP_ENTRY_SIZE
+    imul  eax, ABI_MMAP_ENTRY_SIZE
     add   edi, eax
     mov   eax, [edx + ABI_MMAP_INFO_MAX]
-    mul   eax, ABI_MMAP_ENTRY_SIZE
+    imul  eax, ABI_MMAP_ENTRY_SIZE
     mov   esi, eax
     xor   ebx, ebx
 mmap_loop:
@@ -109,7 +109,7 @@ mmap_recover:
     mov   edx, [bp + 6]
     and   edx, 0x0F
     mov   eax, [edx + ABI_MMAP_INFO_NR]
-    mul   eax, ABI_MMAP_ENTRY_SIZE
+    imul  eax, ABI_MMAP_ENTRY_SIZE
     cmp   edi, eax
     jne   mmap_done
     ; E820 not supported

@@ -205,7 +205,7 @@ read_wrapper:
     ; that needs saving is eax/ecx/edx
     pusha
     push  5
-    push  [ebp - ABI_DISK_SIZEOF - 4]
+    push  dword [ebp - ABI_DISK_SIZEOF - 4]
 wrapperlp:
     push  edi
     push  esi
@@ -330,7 +330,7 @@ elf_ph_done:
     add   edi, [edi + e_phoff - ei_mag]
 elf_pseglp:
     push  ecx
-    cmp   [edi + PH_TYPE_OFFSET], PT_LOAD_TYPE
+    cmp   dword [edi + PH_TYPE_OFFSET], PT_LOAD_TYPE
     jne   elf_pseg_next
 
     ; Calculate file offset from ELF LBA.
