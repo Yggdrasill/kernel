@@ -104,7 +104,9 @@ int32_t bios_chs_read(
     union rmode_ret_t rv;
     rv = rmode_trampoline(
         (void (*)(void))__chs_read, disk, buffer, lba, blocks, drive);
-    puthex(&rv.i32, sizeof(rv.i32), 0);
+    puthex(&rv.regs_i32.eax, sizeof(rv.regs_i32.eax), 0);
+    putchar('\n');
+    puthex(&rv.regs_i32.edx, sizeof(rv.regs_i32.edx), 0);
     putchar('\n');
     return rv.i32;
 }

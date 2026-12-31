@@ -323,18 +323,13 @@ chs_read_continue:
     call  read
 chs_read_return:
     ; Return format:
-    ; ah = 0 on success
-    ; ah in bits 20-28
-    ; bytes read in bits 0-19
-    xor   eax, eax
-    mov   ax, es
-    shl   eax, 4
-    movzx ebx, bx
-    add   eax, ebx
-    sub   eax, [ss:bp + 0x08]
-    movzx ebx, byte [status]
-    shl   ebx, 20
-    or    eax, ebx
+    ; eax = status
+    ; edx = bytes read
+    movzx eax, byte [status]
+    mov   dx, es
+    movzx edx, dx
+    shl   edx, 4
+    add   edx, ebx
     pop   bp
     ret
 

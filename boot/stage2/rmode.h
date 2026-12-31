@@ -29,9 +29,19 @@
 #include <libk/mmap.h>
 
 union rmode_ret_t {
-    void    *ptr;
+    int64_t  i64;
+    uint64_t u64;
+    struct rmode_regs_i32 {
+        int32_t eax;
+        int32_t edx;
+    } regs_i32;
+    struct rmode_regs_u32 {
+        uint32_t eax;
+        uint32_t edx;
+    } regs_u32;
     int32_t  i32;
     uint32_t u32;
+    void    *ptr;
 };
 
 int32_t  bios_mmap(struct e820_info *);

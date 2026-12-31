@@ -216,18 +216,16 @@ wrapperlp:
     call  rmode_trampoline_no_sret
     ; leave drive on stack
     add   esp, 0x14
-    ror   eax, 20
     test  al, al
     jz    wrapper_ret
-    shr   eax, 12
-    add   ebx, eax
-    shr   eax, 9
+    add   ebx, edx
+    shr   edx, 9
     jz    lbas_update
     ; Reset counter.
     mov   byte [esp + 4], 5
 lbas_update:
-    add   esi, eax
-    sub   edi, eax
+    add   esi, edx
+    sub   edi, edx
 wrapper_reset:
     push  __disk_reset
     call  rmode_trampoline_no_sret

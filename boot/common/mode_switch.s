@@ -68,6 +68,8 @@ mask_ints:
 ; port 0x70 shadow state.
 
 ; NOTE: Clobbers ecx, but is caller-saved.
+; Cannot use eax or edx because they are
+; return registers.
 
 ; Mixed execution dual decoding magic
 get_shadow_p70:
@@ -340,7 +342,12 @@ bits 32
     mov   ecx, [ecx + sret_ptr - ms_context]
     test  ecx, ecx
     jz    skip_sret
+    ; Should probably be stylistically consistent
+    ; with ABI exports here. Fortunately this is
+    ; one instance where the SystemV i386 ABI is
+    ; explicit.
     mov   [ecx], eax
+    mov   [ecx + 4], edx
     xchg  eax, ecx
 skip_sret:
     call  restore_p70
