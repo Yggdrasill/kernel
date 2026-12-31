@@ -330,6 +330,7 @@ chs_read_return:
     movzx edx, dx
     shl   edx, 4
     add   edx, ebx
+    sub   edx, [ss:bp + 0x08]
     pop   bp
     ret
 
