@@ -32,20 +32,15 @@ __bios_edd_available:
     mov   dl, byte [bp + 4]
     pop   bp
     int   0x13
-    jnc   avail_verify
-    mov   ah, -1 
-    jc    edd_avail_ret
-avail_verify:
+    ; return values
+    movzx eax, ah
+    movzx edx, cx
+    jc    edd_avail_err
     cmp   bx, 0xAA55
-    je    edd_avail_ret
-    mov   ah, -2
+    jne   edd_avail_err
+    test  cx, cx
+    jnz   edd_avail_ret
+edd_avail_err:
+    neg   eax
 edd_avail_ret:
-    ; Success return is either
-    ; 0x10, 0x20, or 0x30. Safe
-    ; to sign-extend for error
-    ; codes.
-    xchg  al, ah
-    cbw
-    shl   ecx, 8
-    or    eax, ecx
     ret

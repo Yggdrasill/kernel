@@ -326,6 +326,7 @@ chs_read_return:
     ; eax = status
     ; edx = bytes read
     movzx eax, byte [status]
+    movzx ebx, bx
     mov   dx, es
     movzx edx, dx
     shl   edx, 4
