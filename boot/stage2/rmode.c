@@ -89,7 +89,7 @@ uint32_t bios_disk_reset(uint8_t id)
 
 uint32_t bios_chs_geometry(struct chs_info *disk, uint8_t id)
 {
-    struct chs_info tmp;
+    struct chs_info   tmp;
     union rmode_ret_t rv;
 
     rv = rmode_trampoline((void (*)(void))__chs_geometry, &tmp, id);
@@ -101,11 +101,11 @@ uint32_t bios_chs_geometry(struct chs_info *disk, uint8_t id)
 }
 
 int32_t bios_chs_read(
-    struct chs_info  *disk,
-    char             *buffer,
-    uint32_t          lba,
-    uint16_t          blocks,
-    uint8_t           drive)
+    struct chs_info *disk,
+    char            *buffer,
+    uint32_t         lba,
+    uint16_t         blocks,
+    uint8_t          drive)
 {
     union rmode_ret_t rv;
     rv = rmode_trampoline(
@@ -131,8 +131,8 @@ int32_t bios_edd_geometry(struct edd_params *params, uint8_t drive)
     struct edd_params tmp;
     union rmode_ret_t rv;
 
-    tmp = (struct edd_params) { .size = sizeof(tmp) };
-    rv = rmode_trampoline((void (*)(void))__edd_geometry, &tmp, drive);
+    tmp = (struct edd_params){.size = sizeof(tmp)};
+    rv  = rmode_trampoline((void (*)(void))__edd_geometry, &tmp, drive);
     puthex(&rv.i32, sizeof(rv.i32), 0);
     putchar('\n');
 
