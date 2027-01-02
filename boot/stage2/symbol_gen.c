@@ -19,6 +19,7 @@
  *
  */
 
+#include "disk.h"
 #include "pmm.h"
 
 #include <libk/gdt.h>

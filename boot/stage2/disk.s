@@ -15,14 +15,15 @@
 ; along with this program; if not, write to the Free Software
 ; Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
-global __bios_edd_available
+global __edd_available
+global __edd_geometry
 
 %include "s2_generated.s"
 
 bits 16
 section .text
 
-__bios_edd_available:
+__edd_available:
     push  bp
     mov   bp, sp
     xor   eax, eax
@@ -30,7 +31,6 @@ __bios_edd_available:
     mov   ah, 0x41
     mov   bx, 0x55AA
     mov   dl, byte [bp + 4]
-    pop   bp
     int   0x13
     ; return values
     movzx eax, ah
@@ -43,4 +43,32 @@ __bios_edd_available:
 edd_avail_err:
     neg   eax
 edd_avail_ret:
+    pop   bp
+    ret
+
+; int32_t __edd_geometry(
+;    struct edd_params *params,
+;    uint8_t drive);
+__edd_geometry:
+    push  bp
+    mov   bp, sp
+
+    mov   esi, [ss:bp + 0x04]
+    mov   edx, [ss:bp + 0x08]
+
+    ror   esi, 4
+    mov   ds, si
+    shr   esi, 28
+    xor   eax, eax
+    mov   ah, 0x48
+    int   0x13
+
+    movzx eax, ah
+    jc    edd_geometry_err
+    test  al, al
+    jz    edd_geometry_ret
+edd_geometry_err:
+    neg   eax
+edd_geometry_ret:
+    pop   bp
     ret

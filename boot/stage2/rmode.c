@@ -22,6 +22,7 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "disk.h"
 #include "rmode.h"
 
 #include <boot/common/disk.h>
@@ -38,6 +39,7 @@ extern uint32_t __chs_geometry(struct chs_info *, uint8_t);
 extern int32_t
 __chs_read(struct chs_info *, char *, uint32_t, uint16_t, uint8_t);
 extern int32_t __edd_available(uint8_t);
+extern int32_t __edd_geometry(struct edd_params *, uint8_t);
 
 extern union rmode_ret_t rmode_trampoline(void (*)(void), ...);
 
@@ -120,5 +122,20 @@ int32_t bios_edd_available(uint8_t drive)
     union rmode_ret_t rv;
     rv = rmode_trampoline((void (*)(void))__edd_available, drive);
     puthex(&rv.i32, sizeof(rv.i32), 0);
+    putchar('\n');
+    return rv.i32;
+}
+
+int32_t bios_edd_geometry(struct edd_params *params, uint8_t drive)
+{
+    struct edd_params tmp;
+    union rmode_ret_t rv;
+
+    tmp = (struct edd_params) { .size = sizeof(tmp) };
+    rv = rmode_trampoline((void (*)(void))__edd_geometry, &tmp, drive);
+    puthex(&rv.i32, sizeof(rv.i32), 0);
+    putchar('\n');
+
+    *params = tmp;
     return rv.i32;
 }

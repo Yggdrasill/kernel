@@ -24,6 +24,8 @@
 
 #include <stdint.h>
 
+#include "disk.h"
+
 #include <boot/common/disk.h>
 
 #include <libk/mmap.h>
@@ -50,5 +52,7 @@ uint32_t bios_disk_reset(uint8_t);
 uint32_t bios_chs_geometry(struct chs_info *, uint8_t);
 int32_t  bios_chs_read(struct chs_info *, char *, uint32_t, uint16_t, uint8_t);
 int32_t  bios_edd_available(uint8_t);
+int32_t  bios_edd_read(char *, uint64_t, uint16_t, uint8_t);
+int32_t  bios_edd_geometry(struct edd_params *, uint8_t);
 
 #endif
