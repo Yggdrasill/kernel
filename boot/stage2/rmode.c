@@ -33,11 +33,11 @@
 
 extern int32_t  __bios_mmap(struct e820_info *);
 extern void     __bios_print(uint16_t, uint16_t);
-extern uint32_t __chs_geometry(struct disk_info *, uint8_t);
 extern uint32_t __disk_reset(uint8_t);
+extern uint32_t __chs_geometry(struct chs_info *, uint8_t);
 extern int32_t
-__chs_read(struct disk_info *, char *, uint32_t, uint16_t, uint8_t);
-extern int32_t __bios_edd_available(uint8_t);
+__chs_read(struct chs_info *, char *, uint32_t, uint16_t, uint8_t);
+extern int32_t __edd_available(uint8_t);
 
 extern union rmode_ret_t rmode_trampoline(void (*)(void), ...);
 
@@ -76,15 +76,6 @@ void bios_print(char *str, size_t len)
     return;
 }
 
-uint32_t bios_disk_geometry(struct disk_info *disk, uint8_t id)
-{
-    union rmode_ret_t rv;
-    rv = rmode_trampoline((void (*)(void))__chs_geometry, disk, id);
-    puthex(&rv.u32, sizeof(rv.u32), 1);
-    putchar('\n');
-    return rv.u32;
-}
-
 uint32_t bios_disk_reset(uint8_t id)
 {
     union rmode_ret_t rv;
@@ -94,8 +85,21 @@ uint32_t bios_disk_reset(uint8_t id)
     return rv.u32;
 }
 
+uint32_t bios_chs_geometry(struct chs_info *disk, uint8_t id)
+{
+    struct chs_info tmp;
+    union rmode_ret_t rv;
+
+    rv = rmode_trampoline((void (*)(void))__chs_geometry, &tmp, id);
+    puthex(&rv.u32, sizeof(rv.u32), 1);
+    putchar('\n');
+
+    *disk = tmp;
+    return rv.u32;
+}
+
 int32_t bios_chs_read(
-    struct disk_info *disk,
+    struct chs_info  *disk,
     char             *buffer,
     uint32_t          lba,
     uint16_t          blocks,
@@ -114,7 +118,7 @@ int32_t bios_chs_read(
 int32_t bios_edd_available(uint8_t drive)
 {
     union rmode_ret_t rv;
-    rv = rmode_trampoline((void (*)(void))__bios_edd_available, drive);
+    rv = rmode_trampoline((void (*)(void))__edd_available, drive);
     puthex(&rv.i32, sizeof(rv.i32), 0);
     return rv.i32;
 }
