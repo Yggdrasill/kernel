@@ -174,12 +174,9 @@ hook_install:
     ret
 
 addr_calc:
-    push  ax
-    mov   eax, edi
-    shr   eax, 4
-    mov   es, ax
-    and   di, 0x0F
-    pop   ax
+    ror   edi, 4
+    mov   es, di
+    shr   edi, 28
     ret
 
 ; uint32_t __chs_geometry(struct disk_info *disk, uint8_t drive);
