@@ -154,18 +154,20 @@ int main(void)
         {0xF5000,  0x10000, 1, 0}
     };
 #endif
-    struct boot_info info;
-    struct disk_info disk;
+    struct boot_info  info;
+    struct chs_info   disk;
+    struct edd_params params;
 
     info = boot_init();
     irq_unmask(IRQ_NUM_KBD);
     /*
-    bios_disk_geometry(&disk, 0xFF);
-    bios_disk_geometry(&disk, 0x80);
-    bios_disk_reset(0x80);
-    bios_chs_read(&disk, info.buffer, 0, 64, 0x80);
+        bios_chs_geometry(&disk, 0xFF);
+        bios_chs_geometry(&disk, 0x80);
+        bios_disk_reset(0x80);
+        bios_chs_read(&disk, info.buffer, 0, 64, 0x80);
     */
     bios_edd_available(0x80);
+    bios_edd_geometry(&params, 0x80);
 
     halt();
     hcf();

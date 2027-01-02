@@ -19,22 +19,22 @@
  *
  */
 
-#ifndef DISK_H
-#define DISK_H
+#ifndef COMMON_DISK_H
+#define COMMON_DISK_H
 
 #include <stddef.h>
 #include <stdint.h>
 
-struct disk_info {
+struct chs_info {
     uint16_t nr_cylinders;
     uint8_t  nr_heads;
     uint8_t  nr_sectors;
     uint8_t  nr_drives;
 };
 
-#define DISK_CYLINDERS_OFFSET (offsetof(struct disk_info, nr_cylinders))
-#define DISK_HEADS_OFFSET     (offsetof(struct disk_info, nr_heads))
-#define DISK_SECTORS_OFFSET   (offsetof(struct disk_info, nr_sectors))
-#define DISK_DRIVES_OFFSET    (offsetof(struct disk_info, nr_drives))
+#define DISK_CYLINDERS_OFFSET (offsetof(struct chs_info, nr_cylinders))
+#define DISK_HEADS_OFFSET     (offsetof(struct chs_info, nr_heads))
+#define DISK_SECTORS_OFFSET   (offsetof(struct chs_info, nr_sectors))
+#define DISK_DRIVES_OFFSET    (offsetof(struct chs_info, nr_drives))
 
 #endif
